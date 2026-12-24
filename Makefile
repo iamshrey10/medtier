@@ -1,4 +1,4 @@
-.PHONY: check api-check web-check
+.PHONY: check api-check web-check hooks
 
 check: api-check web-check
 
@@ -7,3 +7,6 @@ api-check:
 
 web-check:
 	pnpm lint && pnpm typecheck
+
+hooks:
+	git config core.hooksPath .githooks

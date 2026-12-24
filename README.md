@@ -48,4 +48,6 @@ pnpm install
 make check
 ```
 
+Run `make hooks` once to turn on the commit message check in `.githooks/`.
+
 `make check` runs ruff, mypy and the API tests (with the 100% branch coverage gate), then eslint, prettier and the TypeScript type check.
