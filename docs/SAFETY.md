@@ -95,6 +95,17 @@ The ASU plan's own rule is built in: during clinic hours, ASU Health Services ha
 
 The exact cut-offs for each level (how long, how high a fever, which symptoms) will be set with the clinician and locked before any test cases are written. Every result also shows a "Go higher if you have..." list.
 
+Until then the code uses this draft (v0, in `apps/api/app/domain/care/rules.py`). It works in two steps. The symptoms decide how much care is needed, then the clinic hours decide the step:
+
+| Need | When (draft) | Clinic taking appointments | Clinic closed |
+|---|---|---|---|
+| Self-care | Cough or headache alone, short and mild | Home care | Home care |
+| Over the counter | Fever, sore throat or stomach pain alone, short and mild | Pharmacist | Pharmacist |
+| Visit, can wait | Fever with sore throat, fever for 3+ days, stomach pain for 2+ days, anything for 7+ days, or no symptom tapped | ASU Health Services | ASU after-hours line |
+| Visit today | Getting worse | ASU Health Services | Urgent care |
+
+"Taking appointments" means Monday to Friday from 8 AM until 30 minutes before the 5 PM close, Arizona time, from the hours in `data/seed/care_facts.json`. ASU doesn't publish holiday closures, so on a holiday the app can wrongly say the clinic is open. Adding a symptom, a longer duration or "getting worse" can only keep or raise the need, and a test checks every combination.
+
 ## AI limits
 
 The AI can only answer in one fixed JSON shape: symptoms, when they started, what the person said they don't have, and up to two follow-up questions picked from an approved list. Anything else fails validation. If that happens, the app retries once and then falls back to the symptom buttons and the rules.
