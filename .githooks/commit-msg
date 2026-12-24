@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rejects commit messages that carry tool attribution. CI runs this same script
+# on every commit of a pull request and on its description.
+# usage: commit-msg <file containing the message>
+
+if grep -Eiq 'co-authored-by:|generated with|claude code|anthropic\.com' "$1"; then
+  echo "commit-msg: remove the attribution line (Co-Authored-By, 'Generated with', tool names)." >&2
+  grep -Ein 'co-authored-by:|generated with|claude code|anthropic\.com' "$1" >&2
+  exit 1
+fi
