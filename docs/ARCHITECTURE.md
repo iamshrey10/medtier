@@ -13,7 +13,7 @@ flowchart LR
     GEO["Distance math<br/>(location never leaves the phone)"]
   end
 
-  subgraph API["FastAPI (Render, later always-on)"]
+  subgraph API["FastAPI on AWS Lambda"]
     R["Routers (thin)"]
     subgraph Domain["domain/ (pure, no I/O)"]
       SAFE["Red-flag rules"]
@@ -72,7 +72,7 @@ apps/api
 packages/api-client generated from OpenAPI
 evals/              vignettes, harness, results/
 data/seed/          hand-verified places, hours, ASU facts, medicine table
-infra/              Dockerfiles, deploy config, CI
+infra/              AWS SAM template, deploy config, CI
 ```
 
 ## Data model
@@ -238,4 +238,4 @@ What does get stored: daily counts of how many results landed on each care level
 
 ## Hosting
 
-While it's being built, everything runs on free tiers: Vercel for the web app, Render for the API, Neon for Postgres with PostGIS, Upstash for Redis, and GitHub Actions for the nightly import. Before anyone else uses it, the API moves to a host that stays awake. More in [adr/0006](adr/0006-hosting.md).
+Everything runs on free tiers. The web app is on Vercel. The API runs on AWS Lambda behind a Function URL, using the Lambda Web Adapter so FastAPI needs no changes. Postgres with PostGIS is on Neon, Redis is on Upstash, and GitHub Actions runs the nightly import. Lambda's cold start is a second or two, which fits inside the latency budget. More in [adr/0006](adr/0006-hosting.md).

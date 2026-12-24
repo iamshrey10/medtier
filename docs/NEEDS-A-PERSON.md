@@ -14,7 +14,7 @@ Last updated: 2026-12-23
 | 6 | **Project owner, in a browser** | Check the Board of Pharmacy site (pharmacy.az.gov) for the approved test-and-treat protocol, or phone the Board. The research could not read it | Feature B wording ("pending" vs "available") | Week 3 |
 | 7 | **2-4 people who write test messages** | Write 100+ symptom messages in their own words, including Indian English and Hinglish, with the expected care level, in a file never used for training or rule-writing. They should not see the rules | The red-flag classifier test set. Also strengthens the safety eval | Week 3 (eval set), before any classifier work |
 | 8 | **A native or fluent reader per country** | Check brand names in native scripts and the starter medicine lists for China, Saudi Arabia and Taiwan | Medicine translator quality | Week 4 |
-| 9 | **Project owner** | Create and own: GitHub repo, Vercel, Render, Neon and Upstash accounts, and the OpenAI account with billing and a spending limit | Deploy, AI intake | Week 1 (deploy), Week 3 (LLM) |
+| 9 | **Project owner** | Create and own: GitHub repo, AWS account (with a $1 budget alert), Vercel, Neon and Upstash accounts, and the OpenAI account with billing and a spending limit | Deploy, AI intake | Week 1 (deploy), Week 3 (LLM) |
 | 10 | **A lawyer or ASU General Counsel (optional)** | Review the FDA enforcement-discretion stance and the privacy notice | Public launch if the owner wants certainty | Before launch |
 
 Items 1, 4 and 5 are the ones that could hold up a public launch. The app can still be built and shown in a private demo without them. Each request should be short: what's needed, what it'll be used for, and by when.
