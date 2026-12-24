@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Design tokens from docs/DESIGN.md. Tailwind reads them through @theme. */
+@theme {
+  --color-paper: oklch(98% 0.006 150);
+  --color-paper-2: oklch(95% 0.02 160);
+  --color-paper-3: oklch(91% 0.03 165);
+  --color-field: oklch(99.5% 0.004 150);
+  --color-ink: oklch(24% 0.03 200);
+  --color-ink-2: oklch(35% 0.03 200);
+  --color-muted: oklch(45% 0.025 200);
+  --color-rule: oklch(88% 0.015 180);
+  --color-rule-strong: oklch(60% 0.03 185);
+  --color-accent: oklch(40% 0.07 180);
+  --color-accent-ink: oklch(98% 0.005 180);
+  --color-tint: oklch(94% 0.045 150);
+  --color-tint-ink: oklch(32% 0.07 160);
+  --color-caution-bg: oklch(95% 0.05 85);
+  --color-alert: oklch(46% 0.18 27);
+  --color-focus: oklch(46% 0.17 265);
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 19px;
+  --text-xl: 23px;
+  --text-2xl: 28px;
+
+  --radius-control: 14px;
+  --radius-screen: 24px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
