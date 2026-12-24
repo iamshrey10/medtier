@@ -42,3 +42,51 @@ body {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* Page changes, docs/DESIGN.md "Page transitions and motion". Only the content
+   area animates, on enter, with transform and opacity. Taps are never blocked. */
+.page-enter[data-nav="tab"] {
+  animation: mt-fade-in 150ms ease-out both;
+}
+.page-enter[data-nav="forward"] {
+  animation: mt-in-right 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-enter[data-nav="back"] {
+  animation: mt-in-left 160ms ease-out both;
+}
+
+/* Result ladder: steps fade up one after another, then the recommended tint. */
+.ladder-step {
+  animation: mt-rise 180ms ease-out both;
+}
+
+@keyframes mt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mt-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes mt-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes mt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .ladder-step {
+    animation: none !important;
+  }
+}

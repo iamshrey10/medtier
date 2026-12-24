@@ -80,7 +80,7 @@ Movement in the app should feel smooth and calm and help you understand where yo
 | Moment | Motion | Duration and easing |
 |---|---|---|
 | **Switching tabs** (Care, Places, Medicines, Learn) | Quick cross-fade of the content area. No sliding, because tabs are side by side, not forward or back | 150 ms, ease-out |
-| **Going forward** (Care to Assistant to Result) | New page slides in 24 px from the right while fading in. Old page fades out | 220 ms in, ease-out `cubic-bezier(0.16, 1, 0.3, 1)` |
+| **Going forward** (Care to Assistant to Result) | New page slides in 24 px from the right while fading in | 220 ms in, ease-out `cubic-bezier(0.16, 1, 0.3, 1)` |
 | **Going back** | Reverse: slides in 24 px from the left. Faster than forward | 160 ms, ease-out |
 | **Result appears** | Headline and Call button appear at once. The ladder steps fade up one after another, then the recommended step's tint fades in | 40 ms between steps, 180 ms each. Total under 400 ms |
 | **Emergency screen** | **No animation.** It appears instantly | 0 ms |
@@ -91,7 +91,7 @@ Movement in the app should feel smooth and calm and help you understand where yo
 | **Places list loading** | Grey placeholder cards at the real card size, so nothing jumps | Until data arrives |
 
 Rules:
-A few ground rules make this work. Only `transform` and `opacity` get animated, never width, height or position, and never `transition: all`, which keeps things smooth on cheaper phones. Page changes use the browser's View Transitions API, with the header and tab bar named so they stay where they are. Browsers that don't support it just switch instantly, which is fine.
+A few ground rules make this work. Only `transform` and `opacity` get animated, never width, height or position, and never `transition: all`, which keeps things smooth on cheaper phones. Only the content area animates as the new page comes in. The header and tab bar sit outside it, so they never move. I first tried the browser's View Transitions API, but while one runs the browser sends every tap to the page itself, so for about a quarter of a second after each page change a tap on 911 would do nothing. Plain CSS animations never block taps, so that's what the app uses.
 
 If someone has "Reduce motion" turned on, page changes become an instant switch or a short fade, and the ladder shows up all at once. The aim is a steady 60 frames per second on a mid-range Android phone, checked in Chrome's performance panel. And nothing about a page change is allowed to delay the 911 or 988 buttons; they work even in the middle of a transition.
 

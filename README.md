@@ -50,4 +50,13 @@ make check
 
 Run `make hooks` once to turn on the commit message check in `.githooks/`.
 
-`make check` runs ruff, mypy and the API tests (with the 100% branch coverage gate), then eslint, prettier and the TypeScript type check.
+`make check` runs ruff, mypy and the API tests (with the 100% branch coverage gate), then eslint, prettier, the TypeScript type check and the web unit tests.
+
+To try the app locally, start the API and the web app in two terminals:
+
+```bash
+cd apps/api && uv run uvicorn app.main:app --port 8000
+pnpm --filter @medtier/web dev
+```
+
+Then open http://localhost:3000. The web app calls `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`), and the API accepts requests from the origins in `MEDTIER_CORS_ORIGINS` (default `http://localhost:3000`).
