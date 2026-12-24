@@ -45,3 +45,17 @@ def test_duplicate_keys_are_rejected(tmp_path: Path) -> None:
     path.write_text(json.dumps([fact, fact]), encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate care fact key: a"):
         load_care_facts(path)
+
+
+def test_seed_hours_parse_into_clinic_hours() -> None:
+    from app.dependencies import get_clinic_hours
+
+    hours = get_clinic_hours()
+    assert hours.timezone == "America/Phoenix"
+    assert hours.days == frozenset(range(5))
+
+
+def test_now_is_timezone_aware() -> None:
+    from app.dependencies import get_now
+
+    assert get_now().tzinfo is not None
