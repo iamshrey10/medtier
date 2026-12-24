@@ -39,11 +39,13 @@ The app never tells you what illness you have and never gives medicine doses. It
 
 Next.js, TypeScript and Tailwind on the front end. FastAPI with Python 3.14 and Pydantic on the back end. PostgreSQL with PostGIS, Redis, the OpenAI API for symptom extraction, and GitHub Actions.
 
-## Running the safety tests
+## Running the checks
+
+You need [uv](https://docs.astral.sh/uv/), Node 22 and pnpm.
 
 ```bash
-cd apps/api
-python3.14 -m venv .venv
-.venv/bin/pip install pytest pytest-cov mypy ruff
-.venv/bin/python -m pytest
+pnpm install
+make check
 ```
+
+`make check` runs ruff, mypy and the API tests (with the 100% branch coverage gate), then eslint, prettier and the TypeScript type check.
