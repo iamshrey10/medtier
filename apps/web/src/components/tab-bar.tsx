@@ -3,6 +3,7 @@
 import { BookOpen, HeartPulse, MapPin, Pill } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useNav } from "@/lib/nav";
 
 const tabs = [
   { href: "/", label: "Care", Icon: HeartPulse },
@@ -14,6 +15,7 @@ const tabs = [
 /** Lives in the root layout, so it stays put while pages change. */
 export function TabBar() {
   const pathname = usePathname();
+  const nav = useNav();
   return (
     <nav
       aria-label="Main"
@@ -27,6 +29,11 @@ export function TabBar() {
               <Link
                 href={href}
                 aria-current={current ? "page" : undefined}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  nav(href, "tab");
+                }}
                 className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-sm font-semibold ${
                   current ? "text-accent" : "text-muted"
                 }`}

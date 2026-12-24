@@ -132,3 +132,16 @@ def test_no_copay_without_the_asu_plan() -> None:
 )
 def test_bad_care_inputs_are_rejected(body: dict[str, object]) -> None:
     assert client.post("/v1/route", json=body).status_code == 422
+
+
+def test_cors_allows_the_web_app() -> None:
+    response = client.options(
+        "/v1/route",
+        headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "POST"},
+    )
+    assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_cors_blocks_other_sites() -> None:
+    response = client.post("/v1/route", json={}, headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in response.headers

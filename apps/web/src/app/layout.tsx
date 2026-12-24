@@ -3,6 +3,7 @@ import { Public_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { TabBar } from "@/components/tab-bar";
+import { PageMotion } from "@/lib/nav";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={publicSans.variable}>
       <body className="mx-auto flex min-h-dvh max-w-[430px] flex-col">
         <Header />
-        <main className="flex-1 px-4 pb-6">{children}</main>
+        <main className="flex flex-1 flex-col px-4 pb-6">
+          <PageMotion>{children}</PageMotion>
+        </main>
         <TabBar />
       </body>
     </html>
