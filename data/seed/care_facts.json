@@ -1,0 +1,114 @@
+[
+  {
+    "key": "asu_health_services_hours",
+    "value": {
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "opens": "08:00",
+      "closes": "17:00",
+      "timezone": "America/Phoenix",
+      "last_appointment_minutes_before_close": 30,
+      "note": "In-person and telehealth. ASU does not publish separate hours per campus or holiday hours."
+    },
+    "source_label": "ASU Health Services, Locations and Hours",
+    "source_url": "https://eoss.asu.edu/health/contact",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "asu_health_services_phone",
+    "value": { "number": "480-965-3349", "note": "Main line for all four ASU clinics." },
+    "source_label": "ASU Health Services, Locations and Hours",
+    "source_url": "https://eoss.asu.edu/health/contact",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "asu_after_hours_advice_phone",
+    "value": {
+      "number": "480-965-3349",
+      "note": "Listed by ASU as After Hours Medical Advice. Same number as the main line."
+    },
+    "source_label": "ASU Health Services, Locations and Hours",
+    "source_url": "https://eoss.asu.edu/health/contact",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "asu_crisis_line_phone",
+    "value": { "number": "480-921-1006", "name": "EMPACT 24-hour ASU crisis line" },
+    "source_label": "ASU Counseling, Open Call and Open Chat",
+    "source_url": "https://eoss.asu.edu/counseling/services/open-call-and-open-chat",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "asu_student_support_phone",
+    "value": {
+      "number": "1-877-258-7429",
+      "name": "TELUS Health Student Support",
+      "hours": "24/7",
+      "note": "Free for students at the four metro campuses."
+    },
+    "source_label": "ASU Counseling, Open Call and Open Chat",
+    "source_url": "https://eoss.asu.edu/counseling/services/open-call-and-open-chat",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "crisis_lifeline_988",
+    "value": { "number": "988", "note": "Call or text, 24/7. Chat at 988lifeline.org." },
+    "source_label": "988 Suicide and Crisis Lifeline",
+    "source_url": "https://988lifeline.org/",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "poison_help_phone",
+    "value": {
+      "number": "1-800-222-1222",
+      "hours": "24/7",
+      "note": "Free and confidential. Call 911 instead if the person is unconscious or not breathing."
+    },
+    "source_label": "MedlinePlus, Poison control",
+    "source_url": "https://medlineplus.gov/ency/article/002724.htm",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "ship_copay_asu_health_services",
+    "value": {
+      "amount_usd": 15,
+      "plan": "ASU Student Health Insurance Plan (UnitedHealthcare), 2026-2027",
+      "note": "General medicine visit at ASU Health Services. No deductible."
+    },
+    "source_label": "UHCSR 2026-2027 benefit summary for ASU",
+    "source_url": "https://eoss.asu.edu/sites/g/files/litvpz141/files/2026-06/2026-733-1%20Summary%20Flyer.pdf",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "ship_copay_urgent_care",
+    "value": {
+      "amount_usd": 25,
+      "plan": "ASU Student Health Insurance Plan (UnitedHealthcare), 2026-2027",
+      "note": "Urgent care center. No deductible."
+    },
+    "source_label": "UHCSR 2026-2027 benefit summary for ASU",
+    "source_url": "https://eoss.asu.edu/sites/g/files/litvpz141/files/2026-06/2026-733-1%20Summary%20Flyer.pdf",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "ship_copay_er",
+    "value": {
+      "amount_usd": 200,
+      "waived_if_admitted": true,
+      "plan": "ASU Student Health Insurance Plan (UnitedHealthcare), 2026-2027",
+      "note": "Medical emergency. No deductible."
+    },
+    "source_label": "UHCSR 2026-2027 benefit summary for ASU",
+    "source_url": "https://eoss.asu.edu/sites/g/files/litvpz141/files/2026-06/2026-733-1%20Summary%20Flyer.pdf",
+    "last_verified_at": "2026-12-17"
+  },
+  {
+    "key": "az_pharmacist_test_and_treat",
+    "value": {
+      "status": "pending",
+      "note": "Arizona SB 1713 was approved June 22, 2026. No Board of Pharmacy protocol had been published when this was checked, so pharmacies are not confirmed to offer it."
+    },
+    "source_label": "Arizona Laws 2026, Chapter 241 (SB 1713)",
+    "source_url": "https://www.azleg.gov/legtext/57leg/2R/laws/0241.htm",
+    "last_verified_at": "2026-12-17"
+  }
+]
