@@ -59,4 +59,4 @@ cd apps/api && uv run uvicorn app.main:app --port 8000
 pnpm --filter @medtier/web dev
 ```
 
-Then open http://localhost:3000. The web app calls `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`), and the API accepts requests from the origins in `MEDTIER_CORS_ORIGINS` (default `http://localhost:3000`).
+Then open http://localhost:3000. For the database, copy `apps/api/.env.example` to `apps/api/.env`, set `DATABASE_URL` to your Neon connection string, and run `uv run alembic upgrade head` in `apps/api`. `/healthz` says the API is up and `/readyz` says it can reach the database. The care route never needs the database, so it keeps working if the database is down. The web app calls `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`), and the API accepts requests from the origins in `MEDTIER_CORS_ORIGINS` (default `http://localhost:3000`).

@@ -34,6 +34,36 @@ jobs:
           uv export --frozen --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
           uvx pip-audit -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip
 
+  migrations:
+    name: Migrations (PostGIS)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        # Same major versions as Neon: Postgres 18, PostGIS 3.x.
+        image: postgis/postgis:18-3.7
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+      - run: uv sync --frozen
+      - name: Upgrade, check for drift, downgrade, upgrade again
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+
   web:
     name: Web (lint, types, audit)
     runs-on: ubuntu-latest
