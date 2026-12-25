@@ -1,0 +1,79 @@
+name: Deploy API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/api/**
+      - data/seed/**
+      - infra/**
+      - .github/workflows/deploy-api.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets AWS check this run really is main of this repo (OIDC)
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Migrate, deploy, smoke test
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-west-2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+      - uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-west-2
+
+      - name: Run database migrations
+        working-directory: apps/api
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          uv sync --frozen
+          uv run alembic upgrade head
+
+      - name: Build the Lambda package
+        run: ./infra/build-api.sh
+
+      - name: Deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          API_ROLE_ARN: ${{ secrets.AWS_API_ROLE_ARN }}
+          CORS_ORIGINS: ${{ vars.MEDTIER_CORS_ORIGINS || 'http://localhost:3000' }}
+        run: |
+          sam deploy \
+            --template-file infra/template.yaml \
+            --stack-name medtier-api \
+            --s3-bucket "${{ secrets.AWS_ARTIFACT_BUCKET }}" \
+            --s3-prefix medtier-api \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset \
+            --parameter-overrides \
+              "ApiRoleArn=$API_ROLE_ARN" \
+              "DatabaseUrl=$DATABASE_URL" \
+              "CorsOrigins=$CORS_ORIGINS"
+
+      - name: Smoke test the live API
+        run: |
+          url=$(aws cloudformation describe-stacks --stack-name medtier-api \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text)
+          echo "API: $url"
+          curl -fsS --retry 5 --retry-all-errors "${url}healthz"; echo
+          curl -fsS --retry 5 --retry-all-errors "${url}readyz"; echo
+          body=$(curl -fsS -X POST "${url}v1/route" -H 'Content-Type: application/json' \
+            -d '{"text":"I have crushing chest pain"}')
+          echo "$body"
+          echo "$body" | grep -q '"emergency":true' || { echo "red-flag check failed"; exit 1; }
