@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.domain.safety.text import MAX_TEXT_LENGTH
-from app.routers import route
+from app.routers import health, route
 
 
 def _validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
@@ -43,6 +43,7 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type"],
     )
     app.add_exception_handler(RequestValidationError, _validation_error)  # type: ignore[arg-type]
+    app.include_router(health.router)
     app.include_router(route.router)
     return app
 
