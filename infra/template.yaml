@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: MedTier API on AWS Lambda, behind a Function URL. Deployed by GitHub Actions.
+
+Parameters:
+  ApiRoleArn:
+    Type: String
+    Description: The execution role made by infra/bootstrap.yaml.
+  DatabaseUrl:
+    Type: String
+    NoEcho: true
+  CorsOrigins:
+    Type: String
+    Default: http://localhost:3000
+
+Resources:
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/medtier-api
+      RetentionInDays: 14
+
+  Api:
+    Type: AWS::Serverless::Function
+    DependsOn: ApiLogs
+    Properties:
+      FunctionName: medtier-api
+      CodeUri: ../build/api
+      Handler: run.sh
+      Runtime: python3.14
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 15
+      Role: !Ref ApiRoleArn
+      Layers:
+        # Lambda Web Adapter: runs FastAPI unchanged. Publisher account per
+        # github.com/awslabs/aws-lambda-web-adapter.
+        - !Sub arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerArm64:30
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_PORT: "8080"
+          AWS_LWA_READINESS_CHECK_PATH: /healthz
+          DATABASE_URL: !Ref DatabaseUrl
+          MEDTIER_CORS_ORIGINS: !Ref CorsOrigins
+          MEDTIER_SEED_DIR: /var/task/data/seed
+      # Every deploy publishes a version; "live" points at it. Rolling back means
+      # pointing "live" at the previous version (see docs/ROLLBACK.md).
+      AutoPublishAlias: live
+      FunctionUrlConfig:
+        AuthType: NONE
+
+Outputs:
+  ApiUrl:
+    Description: Public URL of the API.
+    Value: !GetAtt ApiUrl.FunctionUrl

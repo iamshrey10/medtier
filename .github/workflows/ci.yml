@@ -29,6 +29,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+      - name: Lint the AWS templates
+        run: uvx cfn-lint ../../infra/template.yaml ../../infra/bootstrap.yaml
       - name: pip-audit
         run: |
           uv export --frozen --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"

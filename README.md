@@ -33,6 +33,7 @@ The app never tells you what illness you have and never gives medicine doses. It
 - [Architecture](docs/ARCHITECTURE.md)
 - [Safety rules and how accuracy is measured](docs/SAFETY.md)
 - [Design](docs/DESIGN.md)
+- [Rolling back a bad deploy](docs/ROLLBACK.md)
 - [Decision records](docs/adr/)
 
 ## Built with
