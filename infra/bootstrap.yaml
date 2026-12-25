@@ -5,9 +5,12 @@ Description: >
   AWS keys are stored anywhere. Create this stack once, by hand, in us-west-2.
 
 Parameters:
-  GitHubRepo:
+  GitHubSubjectPrefix:
     Type: String
-    Default: iamshrey10/medtier
+    # GitHub's immutable OIDC subject: owner and repo with their numeric IDs, so a
+    # renamed or recreated repo with the same name can never assume the role.
+    # Read it with: gh api repos/iamshrey10/medtier/actions/oidc/customization/sub
+    Default: repo:iamshrey10@115949205/medtier@1509514251
   ApiStackName:
     Type: String
     Default: medtier-api
@@ -79,7 +82,7 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/main
+                token.actions.githubusercontent.com:sub: !Sub ${GitHubSubjectPrefix}:ref:refs/heads/main
       Policies:
         - PolicyName: deploy-medtier-api
           PolicyDocument:
